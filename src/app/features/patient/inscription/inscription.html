@@ -8,7 +8,7 @@
 
                     <div class="bg-white rounded-3 shadow-sm p-4">
                         <div class="mb-4">
-                            <a href="" class="text-decoration-none text-secondary" >
+                            <a routerLink="/Connexion" class="text-decoration-none text-secondary" >
                                 <i class="bi bi-arrow-left me-2"></i>
                             </a>
                             <h3 class="d-inline">Créer un compte</h3>
@@ -75,12 +75,14 @@
                             </div>
                         </div>
 
-                        <button class="btn btn-info text-white w-100 py-3 mb-4">
-                            Créer mon compte
-                        </button>
+                        <a routerLink="/Connexion">
+                            <button class="btn btn-info text-white w-100 py-3 mb-4">
+                                Créer mon compte
+                            </button>
+                        </a>
 
                         <p class="text-center text-secondary mb-0">
-                            Vous avez déjà un compte ? <a href="#" class="text-info text-decoration-none" onclick="showPage('login')">Se connecter</a>
+                            Vous avez déjà un compte ? <a class="text-info text-decoration-none" routerLink="/Connexion">Se connecter</a>
                         </p>
                     </div>
                 </div>
