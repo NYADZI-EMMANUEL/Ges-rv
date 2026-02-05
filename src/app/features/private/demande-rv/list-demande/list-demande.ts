@@ -1,19 +1,29 @@
-import { Component } from '@angular/core';
-import { DemandeListRvModel, StatutDemande, SpecialiteModel} from '../../models/demande.models';
+import { Component, OnInit } from '@angular/core';
+import { DEMANDES_MOCK } from '../../../../mocks/demande.mock';
+import { DemandeListResponse, DemandeListRvModel, DemandeRvFilter } from '../../models/demande.models';
+import { Demande } from '../services/demande';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-list-demande',
-  imports: [],
+  imports: [ FormsModule],
   templateUrl: './list-demande.html',
-  styleUrl: './list-demande.css',
+  styleUrls: ['./list-demande.css'],
 })
-export class ListDemande {
-  demandes: DemandeListRvModel[] = [
-    
-    { id: 1, dateDemande: '2024-07-01', heure: '10:00', statut: StatutDemande.ACCEPTEE , specialite: SpecialiteModel.CARDIOLOGIE},
-    { id: 2, dateDemande: '2024-07-05', heure: '14:00', statut: StatutDemande.EN_ATTENTE, specialite: SpecialiteModel.DERMATOLOGIE },
-    { id: 3, dateDemande: '2024-07-10', heure: '09:30', statut: StatutDemande.EN_ATTENTE, specialite: SpecialiteModel.PEDIATRIE },
-    { id: 4, dateDemande: '2024-07-15', heure: '11:15', statut: StatutDemande.REFUSEE, specialite: SpecialiteModel.NEUROLOGIE },
-  ];
+export class ListDemande implements OnInit {
+  demandeResponse?: DemandeListResponse;
+  filter: DemandeRvFilter = {
+    specialite: '',
+    statut: '',
+  };
+  constructor(private demandeService: Demande) {
 
+  }
+  ngOnInit(): void {
+    this.demandeResponse = this.demandeService.getDemandes( this.filter );
+  }
+  onFilterStatusChange() {
+    this.demandeResponse = this.demandeService.getDemandes( this.filter );  
+  }
 }
+
