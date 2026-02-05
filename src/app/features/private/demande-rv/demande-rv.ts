@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { Header } from '../../layouts/header/header';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-demande-rv',
-  imports: [],
+  imports: [RouterOutlet],
   templateUrl: './demande-rv.html',
   styleUrl: './demande-rv.css',
 })

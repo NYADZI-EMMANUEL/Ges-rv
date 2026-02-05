@@ -1,50 +1,75 @@
 import { Routes } from '@angular/router';
-import { Dashboard } from './features/dashboard/dashboard';
-import { DemandeRv } from './features/demande-rv/demande-rv';
-import { Patient } from './features/patient/patient';
-import { Rv } from './features/rv/rv';
-import { ListDemande } from './features/demande-rv/list-demande/list-demande';
-import { FormDemande } from './features/demande-rv/form-demande/form-demande';
-import { DossierPatient } from './features/patient/dossier-patient/dossier-patient';
-import { Connexion } from './features/patient/connexion/connexion';
-import { Inscription } from './features/patient/inscription/inscription';
+import { Dashboard } from './features/private/dashboard/dashboard';
+import { Private } from './features/private/private';
+import { Rv } from './features/private/rv/rv';
+import { DemandeRv } from './features/private/demande-rv/demande-rv';
+import { DossierPatient } from './features/private/dossier-patient/dossier-patient';
+import { Public } from './features/public/public';
+import { Connexion } from './features/public/connexion/connexion';
+import { Inscription } from './features/public/inscription/inscription';
+import { ListDemande } from './features/private/demande-rv/list-demande/list-demande';
+import { FormDemande } from './features/private/demande-rv/form-demande/form-demande';
 
 export const routes: Routes = [
 
-    {
-        path:'Dashboard',
-        component: Dashboard,
-    },
-    {
-        path:'DossierPatient',
-        component: DossierPatient
-    },
-    {
-        path:'Rv',
-        component: Rv
-    },
+   {
+        path: 'Private',
+        component:Private,
+        children: [
+            {
+                path: '',
+                redirectTo: 'Dashboard',
+                pathMatch: 'full'
+            },
+            {
+                path: 'Dashboard',
+                component: Dashboard
+            },
+            {
+                path: 'Rv',
+                component:Rv
+            },
+            {
+                path:'DemandeRv',
+                component:DemandeRv,
+                children:[
+                    {
+                        path:'ListDemande',
+                        component: ListDemande
+                    },
+                    {
+                        path:'FormDemande',
+                        component: FormDemande
+                    }
+                ]
+            },
+            {
+                path:'DossierPatient',
+                component:DossierPatient
+            },
+        ]
 
-    {
-        path:'ListDemande',
-        component: ListDemande
     },
     {
-        path:'FormDemande',
-        component: FormDemande
-    },
-    {
-        path:'Connexion',
-        component: Connexion
-    },
-    {
-        path:'Inscription',
-        component: Inscription
-    },
-    {
-        path:'',
-        redirectTo: 'Dashboard',
-        pathMatch: 'full'
-    }
+        path:'Public',
+        component:Public,
+        children:[
+            {
+                path:'',
+                redirectTo:'Connexion',
+                pathMatch:'full'
+            },
+            {
+                path:'Connexion',
+                component:Connexion
+            },
+            {
+                path:'Inscription',
+                component:Inscription
+            },
 
-   
+        ]
+    },
+    {path:'', redirectTo:'Public', pathMatch:'full'},
+    {path:'**', redirectTo:'/Public/Connexion'},
 ];

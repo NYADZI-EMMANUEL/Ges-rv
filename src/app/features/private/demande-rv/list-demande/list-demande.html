@@ -1,0 +1,73 @@
+<div  class="container" >
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1><i class="bi bi-file-earmark-text me-2"></i>Mes Demandes de RV</h1>
+                <a routerLink="/Private/DemandeRv/FormDemande">
+                    <button  class="btn btn-info text-white">
+                        <i class="bi bi-plus-lg me-2"></i>Nouvelle Demande
+                    </button>
+                </a>
+                
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <label class="form-label">Filtrer par statut</label>
+                    <select class="form-select">
+                        <option>Tous les statuts</option>
+                        <option>En attente</option>
+                        <option>Acceptée</option>
+                        <option>Refusée</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Filtrer par spécialité</label>
+                    <select class="form-select">
+                        <option>Toutes les spécialités</option>
+                        <option>Médecine Générale</option>
+                        <option>Cardiologie</option>
+                        <option>Dentiste</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3 shadow-sm overflow-hidden">
+                <table class="table table-hover mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Spécialité</th>
+                            <th>Date Demandée</th>
+                            <th>Heure</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (demande of demandes; track demande.id) {
+                        <tr>
+                            <td>{{ demande.specialite }}</td>
+                            <td>{{ demande.dateDemande }}</td>
+                            <td>{{ demande.heure }}</td>
+                            <td><span class="badge rounded-pill" style="background-color: #d4edda; color: #155724;">{{ demande.statut }}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-info me-1"><i class="bi bi-eye me-1"></i>Voir</button>
+                            </td>
+                        </tr>
+                        }@empty {
+                            <td colspan="5" class="text-center py-4 text-muted">Aucune demande de rendez-vous disponible.</td>
+                        }
+                        
+                    </tbody>
+                </table>
+
+                <div class="d-flex justify-content-center p-3 border-top">
+                    <nav>
+                        <ul class="pagination mb-0">
+                            <li class="page-item"><a class="page-link" >Précédent</a></li>
+                            <li class="page-item active"><a class="page-link bg-info border-info" >1</a></li>
+                            <li class="page-item"><a class="page-link" >2</a></li>
+                            <li class="page-item"><a class="page-link" >Suivant</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
