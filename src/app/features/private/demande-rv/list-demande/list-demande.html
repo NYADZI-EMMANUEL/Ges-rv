@@ -79,8 +79,6 @@
                     <nav>
                         <ul class="pagination mb-0">
                             <li class="page-item"><a class="page-link" >Précédent</a></li>
-                            <!-- <li class="page-item active"><a class="page-link bg-info border-info" >1</a></li>
-                            <li class="page-item"><a class="page-link" >2</a></li> -->
                             @for(indexPage of demandeResponse.pages ; track indexPage) {
                                 <li class="page-item" [class.active]="indexPage === demandeResponse.currentPage">
                                     <a class="page-link" >{{ indexPage }}</a>
