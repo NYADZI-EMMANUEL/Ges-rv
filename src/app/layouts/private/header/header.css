@@ -1,0 +1,33 @@
+.dropdown-custom {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-custom .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%; /* Se positionne juste en dessous du bouton */
+  right: 0;
+  margin-top: 2px;
+  min-width: 150px;
+  width: auto;
+  z-index: 1000;
+}
+
+.dropdown-custom:focus-within .dropdown-menu {
+  display: block;
+}
+
+.dropdown-custom .dropdown-toggle {
+  font-size: 0.875rem;
+}
+
+.dropdown-custom .dropdown-item {
+  font-size: 0.875rem;
+  padding: 0.25rem 0.75rem;
+  white-space: nowrap;
+}
+
+.dropdown-custom .dropdown-item:hover {
+  background-color: #f8f9fa;
+}

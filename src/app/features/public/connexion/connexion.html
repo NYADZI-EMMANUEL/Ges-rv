@@ -10,35 +10,40 @@
                         <h3 class="text-center mb-2">Connexion</h3>
                         <p class="text-center text-secondary mb-3">Connectez-vous à votre compte patient</p>
 
-                        <div class="mb-3">
-                            <label class="form-label">Adresse email</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-white"><i class="bi bi-envelope"></i></span>
-                                <input type="email" class="form-control" placeholder="exemple@email.com">
+                        <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+                            <div class="mb-3">
+                                <label for="email" class="form-label small">Adresse email</label>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" id="email" name="email" class="form-control" placeholder="exemple@email.com" 
+                                    required
+                                    [(ngModel)]="userLoging.email">
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Mot de passe</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
-                                <input type="password" class="form-control" placeholder="••••••••">
-                                <span class="input-group-text bg-white" style="cursor: pointer;">
-                                    <i class="bi bi-eye"></i>
-                                </span>
+                            <div class="mb-3">
+                                <label for="password" class="form-label small">Mot de passe</label>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
+                                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" 
+                                    required
+                                    [(ngModel)]="userLoging.password">
+                                </div>
                             </div>
-                        </div>
 
-                        <a routerLink="/Private/Dashboard">
-                            <button class="btn btn-info text-white w-100 py-2 mb-3">
-                                Se connecter
-                            </button>
-                        </a>
-
+                            <a href="#">
+                                <button type="submit" class="btn btn-info w-100 text-white">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i>Se connecter
+                                </button>
+                            </a>
+                        </form>
+                            
                         <p class="text-center text-secondary mb-0">
                             Vous n'avez pas de compte ? <a routerLink="/Public/Inscription" class="text-info text-decoration-none">Créer un compte</a>
                         </p>
-                    </div>
+                    
                 </div>
             </div>
         </div>
+
+        

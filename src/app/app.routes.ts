@@ -9,12 +9,15 @@ import { Connexion } from './features/public/connexion/connexion';
 import { Inscription } from './features/public/inscription/inscription';
 import { ListDemande } from './features/private/demande-rv/list-demande/list-demande';
 import { FormDemande } from './features/private/demande-rv/form-demande/form-demande';
+import { isConnectGuard } from './core/guards/is-connect-guard';
 
 export const routes: Routes = [
 
    {
         path: 'Private',
         component:Private,
+        canActivate: [isConnectGuard],
+        canActivateChild: [isConnectGuard],
         children: [
             {
                 path: '',

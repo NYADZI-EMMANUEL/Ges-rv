@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DEMANDES_MOCK } from '../../../../mocks/demande.mock';
 import { DemandeListResponse, DemandeListRvModel, DemandeRvFilter } from '../../models/demande.models';
 import { Demande } from '../services/demande';
@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './list-demande.html',
   styleUrls: ['./list-demande.css'],
 })
-export class ListDemande implements OnInit {
+export class ListDemande implements OnInit, OnDestroy {
   demandeResponse?: DemandeListResponse;
   filter: DemandeRvFilter = {
     specialite: '',
@@ -19,11 +19,30 @@ export class ListDemande implements OnInit {
   constructor(private demandeService: Demande) {
 
   }
-  ngOnInit(): void {
+  ngOnDestroy(): void {
+    alert('ListDemande component is being destroyed');
+  }
+  private loadDemandes() {
     this.demandeResponse = this.demandeService.getDemandes( this.filter );
   }
-  onFilterStatusChange() {
-    this.demandeResponse = this.demandeService.getDemandes( this.filter );  
+  ngOnInit(): void {
+    this.loadDemandes();
   }
+  onFilterStatusChange() {
+    this.loadDemandes();
+  }
+
+  OnPaginate(page: number) {
+    this.filter.pages = page;
+    this.loadDemandes();
+
+  }
+  get activePrecedentePage(): boolean {
+    return (this.filter.pages !== undefined && this.filter.pages > 1);
+  }
+  get activeSuivantePage(): boolean {
+    return (this.filter.pages !== undefined && this.demandeResponse !== undefined && this.filter.pages < this.demandeResponse.totalPages);
+  }
+
 }
 

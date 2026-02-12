@@ -1,45 +1,39 @@
-<div  class="container" >
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1><i class="bi bi-calendar me-2"></i>Mes Rendez-vous</h1>
-                <div>
-                    <input type="date" class="form-control w-auto me-2" />
-                </div>
-            </div>
-            <div class=" d-flex flex-column gap-2 mb-5">
-              @for (rv of rvs; track rv.id) {
-                  <div class="bg-white d-flex justify-content-between rounded-3 shadow-lg ">
-                    <div class="d-flex">
-                        <div class="bg-info text-white d-flex flex-column justify-content-center px-4  py-3 text-center me-4" style="min-width: 20px;">             
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4><i class="bi bi-calendar me-2"></i>Mes Rendez-vous</h4>
+        <input type="date" class="form-control form-control-sm w-auto" />
+    </div>
+    
+    <div class="d-flex flex-column gap-2 mb-4">
+        @for (rv of rvs; track rv.id) {
+            <div class="bg-white d-flex justify-content-between rounded-3 shadow-sm">
+                <div class="d-flex">
+                    <div class="bg-info text-white d-flex flex-column justify-content-center px-3 py-2 text-center" style="min-width: 15px;"></div>
+                    <div class="py-2 px-3">
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="bi bi-heart-pulse text-info me-2" style="font-size: 18px;"></i>
+                            <h6 class="mb-0">{{rv.specialite}}</h6>
+                            <span class="badge bg-success rounded-pill ms-2 small">Confirmé</span>
                         </div>
-                        <div class="py-3">
-                            <div class="flex-grow-1">
-                                <div class="d-flex align-items-center mb-2">
-                                    <i class="bi bi-heart-pulse text-info me-2" style="font-size: 24px;"></i>
-                                    <h4 class="mb-0">{{rv.specialite}}</h4>
-                                    <span class="badge bg-success rounded-pill ms-3">Confirmé</span>
-                                </div>
-                                <div class="mb-2">
-                                    <i class="bi bi-clock text-secondary me-2"></i>
-                                    <span class="text-secondary">{{rv.heure}}</span>
-                                    <i class="bi bi-calendar text-secondary ms-3 me-2"></i>
-                                    <span class="text-secondary">{{rv.dateRv}}</span>
-                                </div>
-                                <div class="text-secondary">
-                                    Motif: {{rv.motif}}
-                                </div>
-                            </div>
+                        <div class="mb-1 small">
+                            <i class="bi bi-clock text-secondary me-1"></i>
+                            <span class="text-secondary">{{rv.heure}}</span>
+                            <i class="bi bi-calendar text-secondary ms-2 me-1"></i>
+                            <span class="text-secondary">{{rv.dateRv}}</span>
+                        </div>
+                        <div class="text-secondary small">
+                            Motif: {{rv.motif}}
                         </div>
                     </div>
-                    <div class="mt-4 me-4">
-                        <button class="btn btn-outline-info me-2">
-                            <i class="bi bi-eye me-1"></i>Détails
-                        </button>
-                    </div>
                 </div>
-              }@empty {
-                <h3 class="text-center text-muted">Aucun rendez-vous prévu</h3>
-              }
-               
-                
+                <div class="mt-2 me-3">
+                    <button class="btn btn-outline-info btn-sm">
+                        <i class="bi bi-eye me-1"></i>Détails
+                    </button>
+                </div>
             </div>
-        </div>
+        } @empty {
+            <h5 class="text-center text-muted">Aucun rendez-vous prévu</h5>
+        }
+    </div>
+</div>
